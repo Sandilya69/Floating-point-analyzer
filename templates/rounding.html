@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Rounding & Truncation</h1>
+    <p>Compare how different rounding strategies affect accuracy in financial and scientific calculations.</p>
+
+    <div class="grid mt-6">
+        <div class="form-group">
+            <label>Value to Analyze</label>
+            <input type="number" id="numInput" step="any" value="123.456789">
+        </div>
+        <div class="form-group">
+            <label>Target Precision (Digits)</label>
+            <input type="number" id="precInput" value="4">
+        </div>
+    </div>
+    <button onclick="runRoundingAnalysis()">Start Analysis</button>
+
+    <div id="roundingResults" class="results-container hidden">
+        <div class="grid">
+            <div class="result-card">
+                <h4>Truncation (Floor)</h4>
+                <p class="text-xl font-bold font-mono" id="resTrunc">-</p>
+                <p class="text-xs text-danger">Error: <span id="errTrunc">-</span></p>
+            </div>
+            <div class="result-card">
+                <h4>Standard (Half Up)</h4>
+                <p class="text-xl font-bold font-mono" id="resStd">-</p>
+                <p class="text-xs text-accent">Error: <span id="errStd">-</span></p>
+            </div>
+            <div class="result-card" style="border-left-color: var(--accent-secondary)">
+                <h4>Banker's (Half Even)</h4>
+                <p class="text-xl font-bold font-mono" id="resBank">-</p>
+                <p class="text-xs text-accent">Error: <span id="errBank">-</span></p>
+            </div>
+        </div>
+
+        <div id="binaryStrings" class="mt-6"></div>
+    </div>
+</div>
+{% endblock %}

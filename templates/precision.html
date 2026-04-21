@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Bit Depth & IEEE 754</h1>
+    <p>Compare how 16, 32, and 64-bit floating point systems represent the exact same decimal values.</p>
+
+    <div class="form-group mt-6">
+        <label>Value to Compare</label>
+        <div style="display: flex; gap: 1rem;">
+            <input type="number" id="precValInput" step="any" value="1.234567890123456">
+            <button onclick="runPrecisionComp()">Analyze</button>
+        </div>
+    </div>
+
+    <div id="precResults" class="mt-6"></div>
+    <div id="piResults"></div>
+
+    <div class="mt-8 p-6 bg-black/30 rounded border-l-4 border-accent">
+        <h3>Technical Insight: Machine Epsilon</h3>
+        <p class="text-sm mt-2">Machine epsilon ($\epsilon$) is the upper bound on the relative error due to rounding in floating point arithmetic. It characterizes the precision of the number system.</p>
+        <ul class="text-xs text-muted mt-2">
+            <li>Float16 (Half): Approximately $9.77 \times 10^{-4}$</li>
+            <li>Float32 (Single): Approximately $1.19 \times 10^{-7}$</li>
+            <li>Float64 (Double): Approximately $2.22 \times 10^{-16}$</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

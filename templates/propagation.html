@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Error Propagation</h1>
+    <p>Simulate how arithmetic operations degrade in precision over repeated iterations.</p>
+
+    <div class="grid mt-6">
+        <div class="form-group">
+            <label>Operation</label>
+            <select id="opSelect">
+                <option value="add">Addition (+)</option>
+                <option value="sub">Subtraction (-)</option>
+                <option value="mul">Multiplication (*)</option>
+                <option value="div">Division (/)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Operand Value</label>
+            <input type="number" id="valInput" step="any" value="0.1">
+        </div>
+        <div class="form-group">
+            <label>Iterations</label>
+            <input type="number" id="iterInput" value="1000">
+        </div>
+    </div>
+    <button onclick="runPropagation()">Start Simulation</button>
+
+    <div class="results-container">
+        <div id="propResults" class="bg-black/20 rounded p-4 border border-glass overflow-x-auto">
+            <p class="text-muted text-center italic">Run simulation to see step-by-step drift data...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

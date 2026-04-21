@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Real-World Scenarios</h1>
+    <p>Simulating the consequences of floating-point drift in critical financial and physics engines.</p>
+
+    <div class="grid mt-6">
+        <!-- Finance Case -->
+        <div class="glass-panel p-6 border border-glass">
+            <h2 class="text-accent underline">Case A: Finance Drift</h2>
+            <p class="text-xs mb-4">Daily compound interest calculation over many years showing wealth loss due to bit depth.</p>
+            
+            <div class="form-group">
+                <label>Principal ($)</label>
+                <input type="number" id="finPrincipal" value="1000000">
+            </div>
+            <div class="form-group">
+                <label>Annual Rate (0.05 = 5%)</label>
+                <input type="number" id="finRate" step="0.01" value="0.08">
+            </div>
+            <div class="form-group">
+                <label>Years</label>
+                <input type="number" id="finYears" value="30">
+            </div>
+            <button onclick="runFinanceSim()">Run Finance Sim</button>
+            <div id="finResults" class="mt-4"></div>
+        </div>
+
+        <!-- Physics Case -->
+        <div class="glass-panel p-6 border border-glass">
+            <h2 class="text-accent underline">Case B: Euler Integration</h2>
+            <p class="text-xs mb-4">Simulating a harmonic oscillator. Float16 errors lead to rapid energy divergence.</p>
+            
+            <div class="form-group">
+                <label>Initial Position (x)</label>
+                <input type="number" id="phyPos" value="10.0">
+            </div>
+            <div class="form-group">
+                <label>Time Step (dt)</label>
+                <input type="number" id="phyDt" step="0.001" value="0.01">
+            </div>
+            <button onclick="runPhysicsSim()" style="background: var(--accent-secondary)">Run Physics Sim</button>
+            <div id="phyResults" class="mt-4"></div>
+        </div>
+    </div>
+
+    <div class="mt-8 p-4 bg-danger/10 border-l-4 border-danger rounded">
+        <p class="text-sm"><strong>Warning:</strong> In real-world systems (e.g., Ariane 5 rocket failure), floating-point conversion issues can lead to catastrophic hardware failure. Always use appropriate bit depth and decimal libraries for critical applications.</p>
+    </div>
+</div>
+{% endblock %}

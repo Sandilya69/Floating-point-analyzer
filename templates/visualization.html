@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Numerical Visualization</h1>
+    <p>Real-time generated charts visualizing machine epsilon effects and cumulative error growth.</p>
+
+    <button onclick="loadPlots()">Generate / Refresh Plots</button>
+
+    <div class="grid mt-6">
+        <div class="plot-container">
+            <h3 class="mb-2">Error vs Magnitude</h3>
+            <img id="plot1" class="plot-img" alt="Error Magnitude Plot">
+            <p class="text-xs text-muted mt-2">Logarithmic scale visualization of floating point inaccuracy bounds.</p>
+        </div>
+        <div class="plot-container">
+            <h3 class="mb-2">Bit Depth Comparison</h3>
+            <img id="plot2" class="plot-img" alt="Precision Comparison Plot">
+            <p class="text-xs text-muted mt-2">Relative machine epsilon for Float16, 32, and 64.</p>
+        </div>
+    </div>
+
+    <div class="plot-container mt-6">
+        <h3 class="mb-2">Cumulative Propagation Drift</h3>
+        <img id="plot3" class="plot-img" alt="Accumulation Plot">
+        <p class="text-xs text-muted mt-2">Step-by-step error growth during iterative addition of 0.1.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Load plots automatically on entry
+    document.addEventListener('DOMContentLoaded', loadPlots);
+</script>
+{% endblock %}

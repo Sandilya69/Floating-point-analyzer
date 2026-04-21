@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass-panel fade-in">
+    <h1>Numerical Systems Dashboard</h1>
+    <p>Welcome to the floating-point-analyzer. This platform is designed to research and simulate IEEE 754 floating-point behavior, including rounding errors, machine epsilon, and cumulative drift in complex systems.</p>
+    
+    <div class="grid mt-6">
+        <div class="result-card">
+            <h3>Machine Architecture</h3>
+            <p class="mt-2 text-sm">Byte Order: <span class="text-accent">{{ info.byteorder }}</span></p>
+            <p class="text-sm">Float64 Epsilon: <span class="text-accent">{{ info.numpy_float64_eps }}</span></p>
+            <p class="text-sm">Float32 Epsilon: <span class="text-accent">{{ info.numpy_float32_eps }}</span></p>
+        </div>
+        
+        <div class="result-card" style="border-left-color: var(--accent-secondary)">
+            <h3>Simulation Health</h3>
+            <p class="mt-2 text-sm">Status: <span class="text-accent">Active</span></p>
+            <p class="text-sm">Modules Loaded: <span class="text-accent">Rounding, Visual, Propagation, Precision, Realworld</span></p>
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <h2>Quick Start</h2>
+        <div class="grid">
+            <a href="/rounding" class="glass-panel p-4 text-center" style="text-decoration:none">
+                <p class="text-accent font-bold">Rounding</p>
+                <p class="text-xs">Analyze Truncation vs Rounding</p>
+            </a>
+            <a href="/visualization" class="glass-panel p-4 text-center" style="text-decoration:none">
+                <p class="text-accent font-bold">Visuals</p>
+                <p class="text-xs">Generate Error Curves</p>
+            </a>
+            <a href="/propagation" class="glass-panel p-4 text-center" style="text-decoration:none">
+                <p class="text-accent font-bold">Drift</p>
+                <p class="text-xs">Simulate Error Accumulation</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
